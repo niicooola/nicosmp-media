@@ -43,7 +43,7 @@ function loadMediaFeed() {
     });
 }
 
-// Handles administrative media dashboard submissions
+// Handles administrative media dashboard submissions with password gatekeeper
 function setupMediaAdmin() {
     const form = document.getElementById('media-post-form');
     const clearBtn = document.getElementById('clear-media-posts');
@@ -52,9 +52,18 @@ function setupMediaAdmin() {
 
     if (secretTrigger && adminPanel) {
         secretTrigger.addEventListener('click', () => {
-            adminPanel.classList.toggle('hidden');
+            // Close panel without prompt if it's already visible
             if (!adminPanel.classList.contains('hidden')) {
+                adminPanel.classList.add('hidden');
+                return;
+            }
+
+            const pass = prompt("Enter Admin Password:");
+            if (pass === "NicoSMP2026") {
+                adminPanel.classList.remove('hidden');
                 adminPanel.scrollIntoView({ behavior: 'smooth' });
+            } else if (pass !== null) {
+                alert("Access Denied: Incorrect Password!");
             }
         });
     }
